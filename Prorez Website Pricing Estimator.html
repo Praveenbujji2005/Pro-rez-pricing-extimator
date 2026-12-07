@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prorez Website Pricing Estimator</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.16);--tx:#fff;--mu:#b4b4b4;--red:#ff3b30;--org:#ff8a3d;--on:#000;--shadow:0 20px 60px rgba(0,0,0,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3efe9;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.8);--line:rgba(0,0,0,.1);--tx:#141414;--mu:#5d5d5d;--shadow:0 20px 50px rgba(120,60,40,.18);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3efe9;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.8);--line:rgba(0,0,0,.1);--tx:#141414;--mu:#5d5d5d;--shadow:0 20px 50px rgba(120,60,40,.18);color-scheme:light}
+:root[data-theme="dark"]{--bg:#050505;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.16);--tx:#fff;--mu:#b4b4b4;--shadow:0 20px 60px rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',Arial,sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--red);top:-120px;right:-100px}
+.b2{width:380px;height:380px;background:var(--org);bottom:-120px;left:-120px;animation-delay:-5s}
+.b3{width:260px;height:260px;background:#b3122b;top:45%;left:55%;opacity:.35;animation-delay:-9s}
+@keyframes fl{to{transform:translate(40px,-50px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 18px 70px}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Anton,Impact,sans-serif;color:var(--red);font-size:26px;letter-spacing:.04em}
+.theme{background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:50px;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(52px,14vw,100px);line-height:.95;margin-top:26px}
+h1 span{background:linear-gradient(90deg,var(--red),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);margin:12px 0 8px;font-size:17px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18)}
+.lbl{font-size:13px;letter-spacing:.18em;color:var(--mu);margin:28px 0 12px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.t{position:relative;padding:18px 12px 16px;text-align:left;color:var(--tx);cursor:pointer;font:inherit;transition:transform .25s,border-color .25s,background .25s}
+.t:hover{transform:translateY(-4px);background:var(--glass2)}
+.t b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase}
+.t small{color:var(--mu);font-size:12px;letter-spacing:.1em}
+.t i{display:block;font-style:normal;font-family:Anton,Impact,sans-serif;font-size:22px;margin-top:6px;color:var(--red)}
+.t[aria-pressed=true]{border-color:var(--red);background:var(--glass2);box-shadow:0 0 0 2px rgba(255,59,48,.35),0 0 40px rgba(255,59,48,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+.pop{position:absolute;top:-11px;right:10px;background:linear-gradient(90deg,var(--red),var(--org));color:#000;font-size:10px;font-weight:700;letter-spacing:.12em;padding:4px 10px;border-radius:30px}
+.sub{font-size:12px;letter-spacing:.2em;color:var(--red);font-weight:700;margin:20px 0 10px 4px}
+.row{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:8px;border-radius:16px;cursor:pointer;width:100%;color:var(--tx);font:inherit;text-align:left;transition:transform .2s,background .2s}
+.row:hover:not(:disabled){transform:translateX(4px);background:var(--glass2)}
+.row .ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:15px;color:var(--on);transition:all .2s}
+.row[aria-pressed=true] .ck{background:linear-gradient(135deg,var(--red),var(--org));border-color:transparent;transform:scale(1.1)}
+.row .n{flex:1;font-weight:700}
+.row .p{color:var(--mu);font-size:14px;white-space:nowrap}
+.row:disabled{opacity:.7;cursor:default}
+.row:disabled .p{color:var(--red);font-weight:700}
+.step{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px}
+.step .n{flex:1;font-weight:700}
+.step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--tx);font-size:20px;cursor:pointer;transition:transform .15s}
+.step button:active{transform:scale(.88)}
+.step output{min-width:22px;text-align:center;font-weight:700}
+.est{margin-top:30px;padding:24px;border-color:rgba(255,59,48,.55)}
+.est small{color:var(--mu);letter-spacing:.15em;font-size:12px;font-weight:700}
+.big{font-family:Anton,Impact,sans-serif;font-size:clamp(38px,10.5vw,62px);line-height:1.05;margin:6px 0 4px;background:linear-gradient(90deg,var(--tx),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{color:var(--mu);font-size:14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.chip{padding:8px 14px;border-radius:40px;font-size:13px;font-weight:700;background:var(--glass);border:1px solid var(--line)}
+.bd{margin:6px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.bd div{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;color:var(--mu)}
+.bd div b{color:var(--tx);font-weight:700}
+textarea{width:100%;height:300px;margin-top:14px;background:rgba(0,0,0,.18);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:15px;line-height:1.5;resize:none}
+.btn{margin-top:12px;width:100%;background:linear-gradient(90deg,var(--red),var(--org));color:#000;border:0;border-radius:60px;padding:18px;font:inherit;font-weight:700;font-size:17px;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 30px rgba(255,59,48,.4);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+a.btn{display:block;text-align:center;text-decoration:none}
+.ok{height:20px;margin-top:8px;color:var(--red);font-size:14px;text-align:center;font-weight:700}
+.foot{margin-top:30px;text-align:center;color:var(--mu);font-size:14px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.cf{position:fixed;width:9px;height:14px;z-index:5;pointer-events:none;animation:cf 1.2s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.est{position:relative}
+.big{background:linear-gradient(100deg,var(--tx) 30%,var(--org) 50%,var(--tx) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:sh 3.5s linear infinite;transform-origin:left center}
+.big.bump{animation:sh 3.5s linear infinite,pp .5s ease}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes pp{40%{transform:scale(1.07)}}
+.meter{height:8px;border-radius:8px;background:var(--glass);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--org));border-radius:8px;transition:width .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(255,59,48,.6)}
+.delta{position:absolute;top:18px;right:22px;font-weight:700;font-size:15px;padding:6px 14px;border-radius:30px;background:linear-gradient(90deg,var(--red),var(--org));color:#000;opacity:0;pointer-events:none}
+.delta.go{animation:dl 1.1s ease-out}
+@keyframes dl{0%{opacity:0;transform:translateY(14px) scale(.8)}25%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+@media (prefers-reduced-motion:reduce){.blob,.cf,.big,.delta{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+<div class="hd rv"><span class="logo">PROREZ</span><button class="theme" id="theme">LIGHT MODE</button></div>
+<h1 class="rv">Estimate your <span>website</span></h1>
+<p class="lead rv">Pick a plan, toggle add-ons, and get an instant estimate with a message ready to send on WhatsApp.</p>
+
+<div class="lbl rv">1. CHOOSE A PLAN</div>
+<div class="tiers rv" id="tiers"></div>
+
+<div class="lbl rv">2. CUSTOMISE WITH ADD-ONS</div>
+<div id="addons" class="rv"></div>
+<div class="step glass rv"><span class="n">Extra pages <span style="color:var(--mu);font-weight:500">(₹2,500 each)</span></span>
+<button id="minus" aria-label="Fewer pages">-</button><output id="pages">0</output><button id="plus" aria-label="More pages">+</button></div>
+
+<div class="est glass rv">
+<small>ESTIMATED INVESTMENT</small>
+<span class="delta" id="delta"></span>
+<div class="big" id="total">₹0</div>
+<div class="meter" aria-hidden="true"><i id="mt"></i></div>
+<div class="note" id="sum"></div>
+<div class="chips"><span class="chip" id="days"></span><span class="chip">Hosting guidance included</span></div>
+<div class="bd" id="bd"></div>
+<textarea id="msg" aria-label="Your enquiry message"></textarea>
+<p class="note" style="margin-top:8px">Your selections are filled in above. Add your name and business, or edit anything, before sending.</p>
+<a class="btn" id="copy" href="https://wa.me/918431912122" target="_blank" rel="noopener">SEND ON WHATSAPP</a>
+<div class="ok" id="ok"></div>
+<p class="note">Estimate only. The final quote is confirmed after a quick call about your requirements. Delivery time is approximate.</p>
+</div>
+<div class="foot rv">www.prorez.in</div>
+</div>
+
+<script>
+var TIERS=[{n:"Starter",p:9999,d:7},{n:"Business",p:24999,d:14},{n:"Premium",p:49999,d:25}];
+var GROUPS=["Design and branding","Features and functionality","Marketing and SEO","Support and care"];
+var N=9;
+var ADDONS=[
+{g:0,n:"Logo design",p:3000,inc:N},
+{g:0,n:"Custom illustrations and graphics",p:4000,inc:N},
+{g:0,n:"Brand style guide",p:2500,inc:N},
+{g:0,n:"Dark and light mode",p:3000,inc:2},
+{g:0,n:"Animated page transitions",p:3500,inc:N},
+{g:1,n:"WhatsApp chat integration",p:1500,inc:1},
+{g:1,n:"Testimonials and FAQ sections",p:2500,inc:1},
+{g:1,n:"Video reel portfolio",p:8000,inc:2},
+{g:1,n:"Custom interactive tool (e.g. EMI calculator)",p:10000,inc:2},
+{g:1,n:"Online payment gateway",p:6000,inc:N},
+{g:1,n:"Booking and appointment system",p:7000,inc:N},
+{g:1,n:"Multi-language support",p:5000,inc:N},
+{g:1,n:"Admin panel to edit content (CMS)",p:9000,inc:N},
+{g:2,n:"Blog and SEO section",p:4000,inc:1},
+{g:2,n:"Advanced SEO and schema markup",p:5000,inc:N},
+{g:2,n:"Google Analytics and Search Console",p:1500,inc:2},
+{g:2,n:"Newsletter signup integration",p:2500,inc:N},
+{g:2,n:"Google Business profile setup",p:2000,inc:N},
+{g:3,n:"Domain and hosting setup",p:2000,inc:1},
+{g:3,n:"Priority support (3 months)",p:5000,inc:2},
+{g:3,n:"Monthly maintenance (3 months)",p:4500,inc:N},
+{g:3,n:"Website content writing",p:6000,inc:N},
+{g:3,n:"Team training session",p:1500,inc:N}
+];
+var lastT=0,first=true;
+var PAGE=2500,st={tier:1,add:{},pages:0},shown=0,raf=0;
+var fmt=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
+var $=function(id){return document.getElementById(id)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function animateTo(target,hi){
+  cancelAnimationFrame(raf);
+  $("mt").style.width=Math.min(100,target/120000*100)+"%";
+  var d=target-lastT;
+  if(lastT&&d&&!reduce){
+    var dl=$("delta"),bg=$("total");
+    dl.textContent=(d>0?"+ ":"- ")+fmt(Math.abs(d));
+    dl.classList.remove("go");bg.classList.remove("bump");void dl.offsetWidth;
+    dl.classList.add("go");bg.classList.add("bump");
+  }
+  lastT=target;
+  var from=shown,t0=null,dur=reduce?1:550;
+  function step(ts){
+    if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);
+    shown=from+(target-from)*e;
+    $("total").textContent=fmt(shown)+" - "+fmt(shown*hi/target);
+    if(k<1)raf=requestAnimationFrame(step);
+  }
+  raf=requestAnimationFrame(step);
+}
+function buildMsg(){
+  var t=TIERS[st.tier],total=t.p,days=t.d,L=["Plan: "+t.n+" - "+fmt(t.p)],inc=[];
+  ADDONS.forEach(function(a,i){ if(st.tier>=a.inc){inc.push(a.n)} else if(st.add[i]){total+=a.p;days+=2;L.push("Add-on: "+a.n+" - "+fmt(a.p))} });
+  if(st.pages){total+=st.pages*PAGE;days+=st.pages;L.push("Extra pages: "+st.pages+" x "+fmt(PAGE)+" = "+fmt(st.pages*PAGE))}
+  var hi=Math.ceil(total*1.15/500)*500;
+  return "Hi Prorez team,\n\nI'd like a website quote. Here is what I selected:\n\n"+L.join("\n")+(inc.length?"\n\nIncluded in "+t.n+": "+inc.join(", "):"")+"\n\nEstimated budget: "+fmt(total)+" - "+fmt(hi)+"\nEstimated delivery: "+days+" - "+(days+4)+" days\n\nName: \nBusiness: \n\nCould we set up a quick call to discuss my requirements?\n\nThanks";
+}
+function render(){
+  var th="";
+  TIERS.forEach(function(t,i){
+    th+='<button class="t glass" data-i="'+i+'" aria-pressed="'+(st.tier===i)+'">'+(i===1?'<span class="pop">POPULAR</span>':'')+'<small>TIER 0'+(i+1)+'</small><b>'+t.n+'</b><i>'+fmt(t.p)+'</i></button>';
+  });
+  $("tiers").innerHTML=th;
+  if(first&&!reduce){document.querySelectorAll("#tiers .t i").forEach(function(el,i){var tg=TIERS[i].p,t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/(900+i*250));el.textContent=fmt(tg*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+  var ah="";
+  GROUPS.forEach(function(gn,g){
+    ah+='<div class="sub">'+gn.toUpperCase()+'</div>';
+    ADDONS.forEach(function(a,i){
+      if(a.g!==g)return;
+      var inc=st.tier>=a.inc,on=inc||!!st.add[i];
+      ah+='<button class="row glass" data-a="'+i+'" aria-pressed="'+on+'"'+(inc?' disabled':'')+'><span class="ck">'+(on?'\u2713':'')+'</span><span class="n">'+a.n+'</span><span class="p">'+(inc?'Included':'+ '+fmt(a.p))+'</span></button>';
+    });
+  });
+  $("addons").innerHTML=ah;
+  var total=TIERS[st.tier].p,picked=[],days=TIERS[st.tier].d,bd='<div><span>'+TIERS[st.tier].n+' plan</span><b>'+fmt(TIERS[st.tier].p)+'</b></div>';
+  ADDONS.forEach(function(a,i){ if(st.tier<a.inc&&st.add[i]){total+=a.p;days+=2;picked.push(a.n);bd+='<div><span>'+a.n+'</span><b>+ '+fmt(a.p)+'</b></div>'} });
+  if(st.pages){total+=st.pages*PAGE;days+=st.pages;picked.push(st.pages+" extra page"+(st.pages>1?"s":""));bd+='<div><span>'+st.pages+' extra page'+(st.pages>1?'s':'')+'</span><b>+ '+fmt(st.pages*PAGE)+'</b></div>'}
+  var hi=Math.ceil(total*1.15/500)*500;
+  animateTo(total,hi);
+  $("sum").textContent=TIERS[st.tier].n+" plan"+(picked.length?" + "+picked.length+" add-on"+(picked.length>1?"s":""):"");
+  $("days").textContent="Est. delivery: "+days+" - "+(days+4)+" days";
+  $("bd").innerHTML=bd;
+  $("pages").textContent=st.pages;setTimeout(function(){if($("copy"))setLink()},0);
+  $("msg").value=buildMsg();
+}
+$("tiers").addEventListener("click",function(e){var b=e.target.closest(".t");if(b){st.tier=+b.dataset.i;render()}});
+$("addons").addEventListener("click",function(e){var b=e.target.closest(".row");if(b&&!b.disabled){var i=b.dataset.a;st.add[i]=!st.add[i];render()}});
+$("plus").onclick=function(){st.pages=Math.min(20,st.pages+1);render()};
+$("minus").onclick=function(){st.pages=Math.max(0,st.pages-1);render()};
+function burst(){
+  if(reduce)return;
+  var r=$("copy").getBoundingClientRect(),cols=["#ff3b30","#ff8a3d","#ffd23f","#ffffff"];
+  for(var i=0;i<26;i++){var c=document.createElement("i");c.className="cf";
+    c.style.left=(r.left+r.width/2)+"px";c.style.top=(r.top+r.height/2)+"px";c.style.background=cols[i%4];
+    c.style.setProperty("--x",(Math.random()*320-160)+"px");c.style.setProperty("--y",(Math.random()*-260-30)+"px");
+    document.body.appendChild(c);setTimeout(function(el){el.remove()}.bind(null,c),1300)}
+}
+function setLink(){$("copy").href="https://wa.me/918431912122?text="+encodeURIComponent($("msg").value)}
+$("msg").addEventListener("input",setLink);
+$("copy").addEventListener("click",function(){
+  setLink();burst();
+  $("ok").textContent="Opening WhatsApp...";
+  setTimeout(function(){$("ok").textContent=""},3000);
+});
+var mode=null;
+$("theme").onclick=function(){
+  var cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+  var nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
+  $("theme").textContent=nx==="dark"?"LIGHT MODE":"DARK MODE";
+};
+$("theme").textContent=matchMedia("(prefers-color-scheme: light)").matches?"DARK MODE":"LIGHT MODE";
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08}):null;
+document.querySelectorAll(".rv").forEach(function(el){io?io.observe(el):el.classList.add("in")});
+render();
+setLink();
+first=false;
+</script>
+</body>
+</html>
